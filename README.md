@@ -5,7 +5,6 @@ Standalone native C++ mod for **SplatPC** adding:
 - **Online Co-op Streaming**: Host your game and stream H.264 video + stereo audio to a friend's PC (`Splatoon.exe --join <ip>:<port>`), while their keyboard/mouse or controller drives Player 2's Wii U Pro Controller (`KPAD`).
 - **Two-Player Story Mode Co-op (v288)**: Adds a second Inkling, second-screen 3D view/post-processing, mirrored HUD, and spawn placement across Octo Valley & single-player missions.
 - **Battle Dojo Improvements**: Replaces GamePad/TV icons with P1/P2 labels, enables full 60 FPS split-view rendering, and automatically switches the host mouse cursor appropriately.
-- **Zero Base-Port Modifications**: Uses the `SplatPC` runtime C++ Modding API (`SPLAT_DEFINE_GUEST_HOOK` + `SplatModHost`) with no changes to `.manifest` files.
 
 ---
 
