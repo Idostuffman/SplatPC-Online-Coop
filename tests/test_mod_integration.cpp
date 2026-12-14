@@ -236,34 +236,33 @@ int main(int argc, char** argv) {
     char* fake_argv[] = {arg0, nullptr};
     CHECK(early_fn(&early_host, 1, fake_argv) == -1);
 
-    const SplatModHost host = {
-        SPLATMOD_ABI_VERSION,
-        sizeof(SplatModHost),
-        288u,
-        &mock_log,
-        &mock_mods_dir,
-        &mock_hook_guest,
-        &mock_unhook_guest,
-        &mock_hook_native,
-        &mock_unhook_native,
-        &mock_call_guest,
-        &mock_active_scene_type,
-        &mock_memory_accessible,
-        &mock_write_memory,
-        &mock_add_menu_page,
-        &mock_add_vpad_hook,
-        &mock_add_kpad_provider,
-        &mock_add_audio_tap,
-        &mock_set_frame_capture,
-        &mock_unhook_extension,
-        &mock_set_dual_view,
-        &mock_set_suppress_cinema,
-        &mock_set_rel_mouse,
-        &mock_set_title,
-        &mock_request_screen,
-        &mock_current_screen,
-        &mock_request_quit,
-    };
+    SplatModHost host{};
+    host.abi_version = SPLATMOD_ABI_VERSION;
+    host.struct_size = sizeof(SplatModHost);
+    host.game_revision = 288u;
+    host.log = &mock_log;
+    host.mods_dir = &mock_mods_dir;
+    host.hook_guest = &mock_hook_guest;
+    host.unhook_guest = &mock_unhook_guest;
+    host.hook_native = &mock_hook_native;
+    host.unhook_native = &mock_unhook_native;
+    host.call_guest = &mock_call_guest;
+    host.active_scene_type = &mock_active_scene_type;
+    host.memory_accessible = &mock_memory_accessible;
+    host.write_memory = &mock_write_memory;
+    host.add_menu_page = &mock_add_menu_page;
+    host.add_vpad_hook = &mock_add_vpad_hook;
+    host.add_kpad_provider = &mock_add_kpad_provider;
+    host.add_audio_tap = &mock_add_audio_tap;
+    host.set_frame_capture = &mock_set_frame_capture;
+    host.unhook_extension = &mock_unhook_extension;
+    host.set_dual_view_active = &mock_set_dual_view;
+    host.set_suppress_cinema_hud = &mock_set_suppress_cinema;
+    host.set_relative_mouse_in_gamepad = &mock_set_rel_mouse;
+    host.set_window_title = &mock_set_title;
+    host.request_screen_mode = &mock_request_screen;
+    host.current_screen_mode = &mock_current_screen;
+    host.request_quit = &mock_request_quit;
 
     CHECK(init_fn(&host));
 
