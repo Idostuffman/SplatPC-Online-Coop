@@ -71,6 +71,8 @@ if(MINGW)
     target_link_options(online_coop PRIVATE -static)
 elseif(MSVC)
     target_compile_options(online_coop PRIVATE /utf-8)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_link_options(online_coop PRIVATE -static-libstdc++ -static-libgcc -Wl,--exclude-libs,ALL)
 endif()
 
 option(ONLINE_COOP_BUILD_TESTS "Build Online Co-op unit and mod API tests" ON)
